@@ -1,0 +1,6 @@
+{
+  "appId": "com.darnona.app",
+  "appName": "Dar Nona",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

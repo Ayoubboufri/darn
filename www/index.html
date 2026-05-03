@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دار نونة - نسخة الأدمن و VIP</title>
+    <style>
+        :root { --primary: #d35400; --gold: #f1c40f; --dark: #2c3e50; --bg: #fffaf0; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; padding-bottom: 70px; }
+        header { background: var(--primary); color: white; padding: 15px; text-align: center; }
+        .container { padding: 15px; max-width: 600px; margin: auto; }
+        .card { background: white; padding: 15px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .vip-badge { background: var(--gold); color: var(--dark); padding: 3px 10px; border-radius: 20px; font-weight: bold; font-size: 12px; }
+        input, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 8px; border: 1px solid #ddd; box-sizing: border-box; }
+        button { background: var(--primary); color: white; border: none; font-weight: bold; cursor: pointer; }
+        .admin-only { display: none; border: 2px solid var(--gold); }
+        .nav-bar { position: fixed; bottom: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 10px 0; border-top: 2px solid var(--primary); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🏠 تطبيق دار نونة</h1>
+</header>
+
+<div class="container">
+    <!-- شاشة الدخول -->
+    <div id="login-screen">
+        <div class="card">
+            <h3>تسجيل الدخول</h3>
+            <input type="text" id="user" placeholder="اسم المستخدم">
+            <input type="password" id="pass" placeholder="كلمة المرور">
+            <button onclick="login()">دخول</button>
+        </div>
+    </div>
+
+    <!-- قسم المحتوى للجميع -->
+    <div id="content-screen" style="display:none;">
+        <div class="card">
+            <span class="vip-badge">وصفة مجانية</span>
+            <h3>شوربة فريك عاصمية</h3>
+            <p>سر الجدة خيرة في التقلية على نار هادئة...</p>
+        </div>
+        
+        <!-- قسم الأدمن فقط: إضافة وصفات -->
+        <div id="admin-tools" class="admin-only card">
+            <h3 style="color: var(--primary);">🛠 لوحة تحكم الأدمن</h3>
+            <input type="text" placeholder="عنوان الوصفة الجديدة">
+            <textarea style="width:100%; height:80px; margin-top:10px;" placeholder="أدخل أسرار الوصفة هنا..."></textarea>
+            <button style="background: #27ae60;">نشر الوصفة الآن</button>
+        </div>
+
+        <!-- قسم الأدمن فقط: إدارة الـ VIP -->
+        <div id="vip-management" class="admin-only card">
+            <h3>👥 إدارة أعضاء VIP</h3>
+            <ul id="vip-list">
+                <li>محمد - مشترك ذهبي</li>
+                <li>فاطمة - مشتركة VIP</li>
+            </ul>
+            <button style="background: var(--gold); color: black;">إضافة عضو VIP جديد</button>
+        </div>
+    </div>
+</div>
+
+<div class="nav-bar" id="nav" style="display:none;">
+    <span onclick="showPage('recipes')">🍴 الوصفات</span>
+    <span id="admin-link" style="display:none;" onclick="showPage('admin')">⚙️ الإدارة</span>
+    <span onclick="logout()">🚪 خروج</span>
+</div>
+
+<script>
+    const ADM = "ayoub"; 
+    const PW = "123";
+
+    function login() {
+        const u = document.getElementById('user').value;
+        const p = document.getElementById('pass').value;
+        
+        if(u === ADM && p === PW) {
+            // دخول كأدمن
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('content-screen').style.display = 'block';
+            document.getElementById('nav').style.display = 'flex';
+            // إظهار أدوات الأدمن فقط
+            const adminElements = document.getElementsByClassName('admin-only');
+            for(let el of adminElements) el.style.display = 'block';
+            document.getElementById('admin-link').style.display = 'inline';
+        } else if(u !== "" && p !== "") {
+            // دخول مستخدم عادي
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('content-screen').style.display = 'block';
+            document.getElementById('nav').style.display = 'flex';
+        }
+    }
+
+    function logout() { location.reload(); }
+
+    function showPage(page) {
+        if(page === 'admin') {
+            document.getElementById('admin-tools').scrollIntoView();
+        } else {
+            window.scrollTo(0,0);
+        }
+    }
+</script>
+
+</body>
+</html>
